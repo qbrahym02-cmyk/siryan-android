@@ -506,13 +506,23 @@ export default function Showcase() {
               ))}
             </ul>
 
-            <p className="mt-5 flex items-start gap-2 rounded-2xl bg-surface2/70 px-3.5 py-3 text-[11.5px] leading-relaxed text-muted">
-              <Icon name="info" className="mt-0.5 h-4 w-4 shrink-0" />
-              <span>
-                لا يُبنى ملف APK داخل بيئة التوليد هذه (لا يوجد Android SDK). سيرفع المستودع الحزمة تلقائيًا، وسيظهر
-                زر التحميل أعلاه فور توفّرها دون أي تغيير في هذه الصفحة.
-              </span>
-            </p>
+            {apkPublished ? (
+              <p className="mt-5 flex items-start gap-2 rounded-2xl bg-accent-soft/60 px-3.5 py-3 text-[11.5px] leading-relaxed text-accent">
+                <Icon name="shield" className="mt-0.5 h-4 w-4 shrink-0" />
+                <span>
+                  الحزمة مبنية آليًا من الفرع <code dir="ltr">main</code> عبر GitHub Actions. رابط التحميل أعلاه يُقرأ
+                  من <code dir="ltr">version.json</code>، لذا يتحدّث تلقائيًا مع كل إصدار جديد دون تعديل هذه الصفحة.
+                </span>
+              </p>
+            ) : (
+              <p className="mt-5 flex items-start gap-2 rounded-2xl bg-surface2/70 px-3.5 py-3 text-[11.5px] leading-relaxed text-muted">
+                <Icon name="info" className="mt-0.5 h-4 w-4 shrink-0" />
+                <span>
+                  لم تُنشر حزمة APK بعد. يبنيها المستودع تلقائيًا عبر GitHub Actions، وسيظهر زر التحميل أعلاه فور
+                  توفّرها دون أي تغيير في هذه الصفحة.
+                </span>
+              </p>
+            )}
           </article>
 
           {/* بطاقة الويب + التحديثات */}
