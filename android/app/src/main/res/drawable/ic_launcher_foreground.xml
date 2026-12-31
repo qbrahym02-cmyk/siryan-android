@@ -7,7 +7,7 @@
     <group android:translateX="28" android:translateY="29" android:scaleX="0.82" android:scaleY="0.82">
         <path
             android:pathData="M42 21c-3.5-3-8.5-4-12.5-1.8-4.8 2.6-5.4 7.8-2 10.5 3.5 2.8 9.4 2.7 13 5 4 2.5 3.7 7.4-.3 9.3-4 2-9.6 1.3-13.7-1.7"
-            android:strokeColor="#FFFFFF"
+            android:strokeColor="#FF8A4C"
             android:strokeWidth="6.5"
             android:strokeLineCap="round"
             android:strokeLineJoin="round"

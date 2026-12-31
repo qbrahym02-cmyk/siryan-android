@@ -79,16 +79,23 @@ jobs:
           path: out/*.apk
           retention-days: 30
 
+      - name: Read app version
+        id: ver
+        run: |
+          V=$(grep -m1 "versionName" android/app/build.gradle | sed -E "s/.*versionName[[:space:]]+\"([^\"]+)\".*/\1/")
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          echo "الإصدار: $V"
+
       - name: Publish "android-latest" release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: android-latest
           name: SIRYAN Android — أحدث نسخة
           body: |
-            حزمة APK مبنية آليًا من الفرع main.
+            حزمة APK مبنية آليًا من الفرع main (سِريان 3.x — غلاف WebView + جسر SiryanNative).
 
             - التحميل المباشر: `siryan-android.apk`
-            - الإصدار: `2.4.0`
+            - الإصدار: `${{ steps.ver.outputs.version }}`
             - الالتزام: `${{ github.sha }}`
           files: out/siryan-android.apk
           prerelease: true

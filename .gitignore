@@ -1,9 +1,10 @@
 node_modules/
-.check/
+dist/
+qa/
+.DS_Store
+*.log
 android/.gradle/
 android/build/
 android/app/build/
-android/local.properties
-*.iml
-.idea/
-.DS_Store
+android/app/src/main/assets/www/index.html
+android/app/src/main/assets/www/version.json

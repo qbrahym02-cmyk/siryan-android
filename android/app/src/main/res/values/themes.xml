@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="AppTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+    <style name="AppTheme" parent="@android:style/Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/siryan_bg</item>
         <item name="android:statusBarColor">@color/siryan_bg</item>
         <item name="android:navigationBarColor">@color/siryan_bg</item>
-        <item name="android:windowLightStatusBar">true</item>
-        <item name="android:colorAccent">#0F7A6B</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:colorAccent">#FF7A45</item>
+        <item name="android:windowAnimationStyle">@null</item>
     </style>
 </resources>

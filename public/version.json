@@ -1,0 +1,15 @@
+{
+  "version": "3.0.0",
+  "codename": "سُهيل",
+  "updatedAt": "2026-12-31",
+  "notes": "تجربة محادثة جديدة بالكامل: شريط جانبي هادئ، زر + يجمع الأوضاع الثلاثة (تخطيط · وكيل · هاتف)، بطاقات تنفيذ حيّة داخل المحادثة، تحكّم حقيقي بهاتفك عبر جسر أندرويد، مكتبة 557 مهارة قابلة للتثبيت، تحديث عن بُعد، وضع داكن/فاتح، وبلا أي مفاتيح على الجهاز.",
+  "url": "./#/showcase",
+  "android": {
+    "url": "https://github.com/qbrahym02-cmyk/siryan-android/releases/download/android-latest/siryan-android.apk",
+    "release": "https://github.com/qbrahym02-cmyk/siryan-android/releases/tag/android-latest",
+    "published": true,
+    "size": "1.0 ميغابايت"
+  },
+  "web": { "url": "./" },
+  "source": "https://github.com/qbrahym02-cmyk/siryan-android"
+}

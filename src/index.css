@@ -1,0 +1,543 @@
+@import "@fontsource/ibm-plex-sans-arabic/arabic-400.css";
+@import "@fontsource/ibm-plex-sans-arabic/arabic-500.css";
+@import "@fontsource/ibm-plex-sans-arabic/arabic-600.css";
+@import "@fontsource/ibm-plex-sans-arabic/arabic-700.css";
+@import "@fontsource/ibm-plex-sans-arabic/latin-400.css";
+@import "@fontsource/ibm-plex-sans-arabic/latin-600.css";
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans Arabic", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  --breakpoint-desk: 64rem;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg2: var(--bg-2);
+  --color-surface: var(--surface);
+  --color-surface2: var(--surface-2);
+  --color-surface3: var(--surface-3);
+  --color-fg: var(--fg);
+  --color-muted: var(--fg-muted);
+  --color-faint: var(--fg-faint);
+  --color-line: var(--line);
+  --color-line2: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent2: var(--accent-2);
+  --color-accent3: var(--accent-3);
+  --color-user: var(--user-bubble);
+  --color-plan: var(--c-plan);
+  --color-agent: var(--c-agent);
+  --color-phone: var(--c-phone);
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #08090c;
+  --bg-2: #0b0d12;
+  --surface: #101219;
+  --surface-2: #151821;
+  --surface-3: #1d212b;
+  --fg: #f5f2ec;
+  --fg-muted: #a3a1ab;
+  --fg-faint: #6d6c77;
+  --line: rgba(255, 255, 255, 0.075);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --user-bubble: #1a1e28;
+  --accent: #ff7a45;
+  --accent-2: #ffb26b;
+  --accent-3: #e8502a;
+  --c-plan: #c3a4ff;
+  --c-agent: #6fc9f2;
+  --c-phone: #63dfa6;
+  --code-bg: #0a0c11;
+  --code-inline-bg: rgba(255, 255, 255, 0.07);
+  --shadow: 0 24px 70px -24px rgba(0, 0, 0, 0.8);
+  --fs: 1;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f8f6f1;
+  --bg-2: #f1eee7;
+  --surface: #ffffff;
+  --surface-2: #ffffff;
+  --surface-3: #f1ede5;
+  --fg: #1a1712;
+  --fg-muted: #6a655e;
+  --fg-faint: #9b958c;
+  --line: rgba(24, 20, 12, 0.09);
+  --line-strong: rgba(24, 20, 12, 0.18);
+  --user-bubble: #ece7dd;
+  --accent: #e8582a;
+  --accent-2: #f08c45;
+  --accent-3: #c73f16;
+  --c-plan: #6f4bc4;
+  --c-agent: #1c7aa8;
+  --c-phone: #14855a;
+  --code-bg: #12151c;
+  --code-inline-bg: rgba(24, 20, 12, 0.07);
+  --shadow: 0 24px 70px -30px rgba(60, 40, 20, 0.35);
+}
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overscroll-behavior: none;
+    text-rendering: optimizeLegibility;
+  }
+  button,
+  input,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+  button {
+    cursor: pointer;
+  }
+  textarea {
+    field-sizing: content;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--accent) 32%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid color-mix(in oklab, var(--accent) 75%, transparent);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .icon-btn {
+    display: inline-flex;
+    height: 2.25rem;
+    width: 2.25rem;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    color: var(--fg-muted);
+    transition:
+      background-color 0.16s ease,
+      color 0.16s ease,
+      transform 0.12s ease;
+  }
+  .icon-btn:hover {
+    background: color-mix(in oklab, var(--fg) 7%, transparent);
+    color: var(--fg);
+  }
+  .icon-btn:active {
+    transform: scale(0.94);
+  }
+  .icon-btn:disabled {
+    opacity: 0.35;
+    pointer-events: none;
+  }
+  .icon-btn-sm {
+    height: 1.9rem;
+    width: 1.9rem;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--accent-2), var(--accent) 55%, var(--accent-3));
+    padding: 0.7rem 1.3rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #1c0c04;
+    box-shadow: 0 10px 26px -12px color-mix(in oklab, var(--accent) 85%, transparent);
+    transition:
+      filter 0.16s ease,
+      transform 0.12s ease;
+  }
+  .btn-primary:hover {
+    filter: brightness(1.07);
+  }
+  .btn-primary:active {
+    transform: scale(0.975);
+  }
+  .btn-primary:disabled {
+    opacity: 0.45;
+    pointer-events: none;
+  }
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: transparent;
+    padding: 0.55rem 1rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--fg);
+    transition:
+      background-color 0.16s ease,
+      border-color 0.16s ease,
+      transform 0.12s ease;
+  }
+  .btn-ghost:hover {
+    background: color-mix(in oklab, var(--fg) 6%, transparent);
+    border-color: var(--line-strong);
+  }
+  .btn-ghost:active {
+    transform: scale(0.975);
+  }
+  .field {
+    width: 100%;
+    border-radius: 1rem;
+    border: 1px solid var(--line);
+    background: color-mix(in oklab, var(--fg) 3%, var(--surface-2));
+    padding: 0.8rem 1rem;
+    font-size: 0.95rem;
+    color: var(--fg);
+    outline: none;
+    transition:
+      border-color 0.18s ease,
+      box-shadow 0.18s ease;
+  }
+  .field::placeholder {
+    color: var(--fg-faint);
+  }
+  .field:focus {
+    border-color: color-mix(in oklab, var(--accent) 55%, transparent);
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent) 12%, transparent);
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    padding: 0.12rem 0.5rem;
+    font-size: 0.68rem;
+    font-weight: 500;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+}
+
+/* ---------- خلفيات وهوية ---------- */
+.app-aura {
+  background:
+    radial-gradient(70% 42% at 82% -6%, rgba(255, 122, 69, 0.13), transparent 70%),
+    radial-gradient(55% 38% at 6% -4%, rgba(108, 146, 255, 0.08), transparent 72%),
+    var(--bg);
+}
+html[data-theme="light"] .app-aura {
+  background:
+    radial-gradient(70% 42% at 82% -6%, rgba(240, 140, 69, 0.14), transparent 70%),
+    radial-gradient(55% 38% at 6% -4%, rgba(130, 150, 230, 0.1), transparent 72%),
+    var(--bg);
+}
+.hero-mesh {
+  background:
+    radial-gradient(42% 55% at 72% 28%, rgba(255, 138, 76, 0.55), transparent 70%),
+    radial-gradient(38% 48% at 24% 72%, rgba(120, 108, 255, 0.4), transparent 72%),
+    radial-gradient(30% 38% at 82% 86%, rgba(255, 196, 120, 0.34), transparent 70%),
+    #0b0d12;
+}
+.brand-text {
+  background: linear-gradient(120deg, #ffd9b0, #ff8a4c 55%, #e8502a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- التمرير ---------- */
+.chat-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--fg) 14%, transparent) transparent;
+  overscroll-behavior: contain;
+}
+.chat-scroll::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+.chat-scroll::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 99px;
+}
+/* سطح المكتب: شريط تمرير رقيق وهادئ */
+@media (hover: hover) and (pointer: fine) {
+  .chat-scroll::-webkit-scrollbar {
+    width: 6px;
+  }
+  .chat-scroll::-webkit-scrollbar-thumb {
+    background: color-mix(in oklab, var(--fg) 16%, transparent);
+  }
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---------- الدرج واللوحات ---------- */
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(3, 4, 7, 0.58);
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+.scrim.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.drawer-panel {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  z-index: 50;
+  width: min(88vw, 21.5rem);
+  transform: translateX(104%);
+  transition: transform 0.34s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.drawer-panel.is-open {
+  transform: translateX(0);
+}
+@keyframes sheet-up {
+  from {
+    transform: translateY(26px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+.sheet-panel {
+  animation: sheet-up 0.32s cubic-bezier(0.32, 0.72, 0, 1);
+}
+@keyframes pop-in {
+  from {
+    transform: translateY(8px) scale(0.97);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.pop-in {
+  animation: pop-in 0.16s ease-out;
+  transform-origin: bottom right;
+}
+@keyframes fade-up {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.fade-up {
+  animation: fade-up 0.32s ease-out both;
+}
+@keyframes toast-in {
+  from {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+.toast-in {
+  animation: toast-in 0.22s ease-out both;
+}
+
+/* ---------- مؤشرات ---------- */
+.dots span {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-inline-start: 3px;
+  border-radius: 999px;
+  background: currentColor;
+  animation: dot-bounce 1.25s infinite ease-in-out;
+}
+.dots span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.dots span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes dot-bounce {
+  0%,
+  80%,
+  100% {
+    opacity: 0.28;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin {
+  animation: spin 0.9s linear infinite;
+}
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--fg) 5%, transparent),
+    color-mix(in oklab, var(--fg) 12%, transparent),
+    color-mix(in oklab, var(--fg) 5%, transparent)
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* ---------- نص المحادثة ---------- */
+.prose-siryan {
+  font-size: calc(1rem * var(--fs, 1));
+  line-height: 1.95;
+  color: var(--fg);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.prose-siryan > * + * {
+  margin-top: 0.8em;
+}
+.prose-siryan h2 {
+  margin-top: 1.5em;
+  font-size: 1.1em;
+  font-weight: 700;
+  line-height: 1.6;
+}
+.prose-siryan h3 {
+  margin-top: 1.3em;
+  font-size: 1.02em;
+  font-weight: 600;
+  line-height: 1.6;
+}
+.prose-siryan h2:first-child,
+.prose-siryan h3:first-child {
+  margin-top: 0;
+}
+.prose-siryan strong {
+  font-weight: 700;
+}
+.prose-siryan ul,
+.prose-siryan ol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3em;
+  padding-inline-start: 1.25em;
+}
+.prose-siryan ul {
+  list-style: disc;
+}
+.prose-siryan ol {
+  list-style: decimal;
+}
+.prose-siryan li::marker {
+  color: var(--accent);
+  font-weight: 600;
+}
+.prose-siryan a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prose-siryan blockquote {
+  border-inline-start: 3px solid color-mix(in oklab, var(--accent) 70%, transparent);
+  border-radius: 0.6rem;
+  background: color-mix(in oklab, var(--accent) 7%, transparent);
+  padding: 0.55em 0.95em;
+  color: var(--fg-muted);
+  font-size: 0.94em;
+}
+.prose-siryan hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin-block: 1.3em;
+}
+.prose-siryan code:not(pre code) {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  background: var(--code-inline-bg);
+  border-radius: 0.4rem;
+  padding: 0.12em 0.38em;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.code-block {
+  direction: ltr;
+  text-align: left;
+  border-radius: 1rem;
+  border: 1px solid var(--line);
+  background: var(--code-bg);
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.75;
+  color: #e6e9f2;
+}
+.code-block pre {
+  margin: 0;
+  padding: 0.95rem 1rem 1.05rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.code-block pre::-webkit-scrollbar {
+  height: 6px;
+}
+.code-block pre::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 99px;
+}
+.clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
