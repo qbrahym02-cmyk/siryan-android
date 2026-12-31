@@ -73,16 +73,16 @@ export default function Login() {
             </div>
           </div>
 
-          <h1 className="mt-7 text-[30px] font-bold leading-[1.4] desk:mt-9 desk:text-[42px] desk:leading-[1.28]">
+          <h1 className="login-title mt-7 text-[30px] font-bold leading-[1.4] desk:mt-9 desk:text-[42px] desk:leading-[1.28]">
             محادثة واحدة.
             <br />
             <span className="brand-text">كل شيء يتدفّق.</span>
           </h1>
-          <p className="mt-4 max-w-[24rem] text-[13.5px] leading-[1.95] text-white/60 desk:max-w-[27rem] desk:text-[14.5px]">
+          <p className="login-tagline mt-4 max-w-[24rem] text-[13.5px] leading-[1.95] text-white/60 desk:max-w-[27rem] desk:text-[14.5px]">
             مساعدك العربي الذي يخطّط معك، ينفّذ مهامك، ويتحكّم بهاتفك بعد موافقتك — من دون أي مفتاح API على جهازك.
           </p>
 
-          <ul className="mt-8 hidden w-full max-w-[27rem] flex-col gap-3.5 desk:flex">
+          <ul className="login-features mt-8 hidden w-full max-w-[27rem] flex-col gap-3.5 desk:flex">
             {features.map((f) => (
               <li key={f.title} className="flex items-start gap-3">
                 <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/[0.045] text-[#ffb26b]">
@@ -162,7 +162,7 @@ export default function Login() {
             تجربة سريعة كضيف
           </button>
 
-          <ul className="mt-5 space-y-2 border-t border-white/[0.07] pt-4 text-[11px] leading-relaxed text-white/40 desk:hidden">
+          <ul className="login-features-m mt-5 space-y-2 border-t border-white/[0.07] pt-4 text-[11px] leading-relaxed text-white/40 desk:hidden">
             {features.slice(0, 3).map((f) => (
               <li key={f.title} className="flex items-center gap-2">
                 <f.Icon className="h-3.5 w-3.5 shrink-0 text-[#ffb26b]" />
@@ -171,7 +171,7 @@ export default function Login() {
             ))}
           </ul>
 
-          <p className="mt-4 text-center text-[10.5px] leading-relaxed text-white/30">
+          <p className="login-legal mt-4 text-center text-[10.5px] leading-relaxed text-white/30">
             بالمتابعة أنت توافق على أن هذا تطبيق تجريبي محلي.
           </p>
         </section>

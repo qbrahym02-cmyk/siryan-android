@@ -541,3 +541,31 @@ html[data-theme="light"] .app-aura {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* شاشات قصيرة (720×1280 مثلًا): نُقرّب شاشة الدخول حتى تظهر الاستمارة كاملة */
+@media (max-height: 730px) {
+  .login-tagline,
+  .login-features,
+  .login-features-m,
+  .login-legal {
+    display: none;
+  }
+  .login-title {
+    margin-top: 1.05rem;
+    font-size: 25px;
+    line-height: 1.38;
+  }
+}
+@media (max-height: 730px) and (min-width: 64rem) {
+  .login-tagline {
+    display: block;
+  }
+  .login-features {
+    display: flex;
+  }
+  .login-title {
+    font-size: 36px;
+    margin-top: 1.75rem;
+    line-height: 1.3;
+  }
+}

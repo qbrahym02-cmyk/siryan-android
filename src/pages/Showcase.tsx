@@ -28,6 +28,9 @@ import sidebarShot from "../assets/screens/sidebar.jpg";
 import skillsShot from "../assets/screens/skills.jpg";
 import settingsShot from "../assets/screens/settings.jpg";
 import desktopShot from "../assets/screens/desktop.jpg";
+import androidLogin from "../assets/screens/android-login.jpg";
+import androidWelcome from "../assets/screens/android-welcome.jpg";
+import androidModes from "../assets/screens/android-modes.jpg";
 
 interface Shot {
   src: string;
@@ -48,6 +51,14 @@ const SHOTS: Shot[] = [
   { src: settingsShot, title: "الإعدادات", desc: "مظهر، حجم نص، تحديث عن بُعد" },
   { src: desktopShot, title: "على الشاشة الكبيرة", desc: "شريط ثابت ومساحة محادثة أوسع", wide: true },
 ];
+
+/** لقطات حقيقية من تطبيق أندرويد على جهاز Android 14 (720×1280). */
+const DEVICE_SHOTS: Shot[] = [
+  { src: androidLogin, title: "الدخول على أندرويد", desc: "شاشة الدخول داخل التطبيق الأصلي" },
+  { src: androidWelcome, title: "بدء المحادثة على أندرويد", desc: "WebView 118 · جهاز 720×1280" },
+  { src: androidModes, title: "قائمة الأوضاع على أندرويد", desc: "زر + يفتح الأوضاع الثلاثة" },
+];
+const ALL_SHOTS: Shot[] = [...SHOTS, ...DEVICE_SHOTS];
 
 const FEATURES = [
   {
@@ -130,8 +141,8 @@ export default function Showcase() {
     if (lightbox === null) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setLightbox(null);
-      if (e.key === "ArrowLeft") setLightbox((i) => (i === null ? i : (i + 1) % SHOTS.length));
-      if (e.key === "ArrowRight") setLightbox((i) => (i === null ? i : (i - 1 + SHOTS.length) % SHOTS.length));
+      if (e.key === "ArrowLeft") setLightbox((i) => (i === null ? i : (i + 1) % ALL_SHOTS.length));
+      if (e.key === "ArrowRight") setLightbox((i) => (i === null ? i : (i - 1 + ALL_SHOTS.length) % ALL_SHOTS.length));
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
@@ -148,7 +159,7 @@ export default function Showcase() {
   const back = () => {
     window.location.hash = "#/";
   };
-  const active = lightbox !== null ? SHOTS[lightbox] : null;
+  const active = lightbox !== null ? ALL_SHOTS[lightbox] : null;
 
   return (
     <div dir="rtl" className="relative min-h-[100dvh] w-full overflow-x-hidden bg-[#07080b] text-[#f5f2ec]">
@@ -368,6 +379,38 @@ export default function Showcase() {
             </figure>
           ))}
         </div>
+
+        <div className="mt-12">
+          <h3 className="text-center text-[15px] font-bold desk:text-[17px]">ومن داخل تطبيق أندرويد فعلًا</h3>
+          <p className="mx-auto mt-2 max-w-[32rem] text-center text-[12px] leading-relaxed text-white/45">
+            هذه اللقطات مأخوذة من حزمة APK المثبّتة على جهاز Android 14 حقيقي (720×1280) أثناء العمل — لا من المتصفح.
+          </p>
+          <div className="mx-auto mt-6 grid max-w-[62rem] grid-cols-2 gap-3.5 desk:grid-cols-3 desk:gap-5">
+            {DEVICE_SHOTS.map((s, i) => (
+              <figure key={s.title} className={i === 2 ? "col-span-2 mx-auto w-full max-w-[19rem] desk:col-span-1 desk:max-w-none" : ""}>
+                <button
+                  type="button"
+                  onClick={() => setLightbox(SHOTS.length + i)}
+                  aria-label={`تكبير لقطة: ${s.title}`}
+                  className="group block w-full overflow-hidden rounded-[1.4rem] border border-white/[0.08] bg-white/[0.025] p-1.5 text-start transition hover:border-[#ff7a45]/35 hover:bg-white/[0.04]"
+                >
+                  <div className="overflow-hidden rounded-[1.05rem] bg-[#04050a]">
+                    <img
+                      src={s.src}
+                      alt={`${s.title} — ${s.desc}`}
+                      loading="lazy"
+                      className="block w-full transition-transform duration-500 group-hover:scale-[1.02]"
+                    />
+                  </div>
+                </button>
+                <figcaption className="mt-2.5 px-1">
+                  <p className="text-[12.5px] font-semibold text-white/90">{s.title}</p>
+                  <p className="mt-0.5 text-[11px] leading-relaxed text-white/45">{s.desc}</p>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* التحميل */}
@@ -527,21 +570,21 @@ export default function Showcase() {
               type="button"
               aria-label="اللقطة السابقة"
               className="grid h-10 w-10 place-items-center rounded-full border border-white/12 bg-white/[0.06] text-white/80 transition hover:bg-white/[0.12]"
-              onClick={() => setLightbox((i) => (i === null ? i : (i - 1 + SHOTS.length) % SHOTS.length))}
+              onClick={() => setLightbox((i) => (i === null ? i : (i - 1 + ALL_SHOTS.length) % ALL_SHOTS.length))}
             >
               <IconArrowRight className="h-4 w-4 rotate-180" />
             </button>
             <div className="text-center">
               <p className="text-[13px] font-semibold text-white/90">{active.title}</p>
               <p className="mt-0.5 text-[11px] text-white/45">
-                {active.desc} · {lightbox + 1} / {SHOTS.length}
+                {active.desc} · {lightbox + 1} / {ALL_SHOTS.length}
               </p>
             </div>
             <button
               type="button"
               aria-label="اللقطة التالية"
               className="grid h-10 w-10 place-items-center rounded-full border border-white/12 bg-white/[0.06] text-white/80 transition hover:bg-white/[0.12]"
-              onClick={() => setLightbox((i) => (i === null ? i : (i + 1) % SHOTS.length))}
+              onClick={() => setLightbox((i) => (i === null ? i : (i + 1) % ALL_SHOTS.length))}
             >
               <IconArrowRight className="h-4 w-4" />
             </button>
