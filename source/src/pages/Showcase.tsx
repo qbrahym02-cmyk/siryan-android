@@ -132,7 +132,7 @@ interface RemoteInfo {
   notes?: string;
   updatedAt?: string;
   url?: string;
-  android?: { url?: string; published?: boolean; size?: string };
+  android?: { url?: string; release?: string; published?: boolean; size?: string };
   web?: { url?: string };
   source?: string;
 }
@@ -166,7 +166,7 @@ export default function Showcase() {
   const version = info?.version || APP_VERSION;
   const notes = info?.notes || "واجهة محادثة جديدة بالكامل: أوضاع تخطيط/وكيل/هاتف داخل زر +، مكتبة مهارات، وضع داكن.";
   const updated = formatDate(info?.updatedAt) || "ديسمبر 2026";
-  const apkUrl = resolveUrl(info?.android?.url, base);
+  const apkUrl = info?.android?.release || resolveUrl(info?.android?.url, base);
   const apkPublished = Boolean(info?.android?.published && apkUrl);
   const webUrl = resolveUrl(info?.web?.url || "./", base);
   const sourceUrl = info?.source || "";

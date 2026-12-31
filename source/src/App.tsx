@@ -46,7 +46,7 @@ function Shell() {
     void (async () => {
       const info = await fetchRemoteVersion();
       if (!cancelled && info && isNewer(info.version, APP_VERSION)) {
-        toast(`يتوفّر تحديث جديد (${info.version}) — أعد تحميل الصفحة للحصول عليه`);
+        toast(`يتوفّر تحديث جديد (${info.version}) — حمّله من «معرض الواجهة»`);
       }
     })();
     return () => {
