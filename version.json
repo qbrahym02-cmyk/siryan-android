@@ -5,8 +5,9 @@
   "url": "./#/showcase",
   "android": {
     "url": "./siryan-android.apk",
-    "published": false,
-    "size": ""
+    "published": true,
+    "size": "1.0 ميغابايت",
+    "release": "https://github.com/qbrahym02-cmyk/siryan-android/releases/download/android-latest/siryan-android.apk"
   },
   "web": {
     "url": "./"
